@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Cantikku 💖</title>
+    <!-- Font modern dan lembut -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variabel Warna Pastel */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #fde4cf 0%, #ffebf0 50%, #e6e6fa 100%);
+            --card-bg: rgba(255, 255, 255, 0.75);
+            --text-main: #5c4a5c;
+            --text-accent: #b06584;
+            --btn-bg: #f28bab;
+            --btn-hover: #e87b9b;
+            --btn-shadow: rgba(242, 139, 171, 0.4);
+            --border-light: rgba(255, 182, 193, 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px 0;
+        }
+
+        /* Container Utama */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 550px;
+            width: 95%;
+            margin: auto;
+            padding: 40px 30px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px var(--btn-shadow);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            text-align: center;
+            transition: all 0.5s ease-in-out;
+        }
+
+        /* Animasi Latar Belakang (Dibuat Lebih Lembut) */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .element {
+            position: absolute;
+            color: #ffb8cd;
+            opacity: 0.4;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0.5) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.6;
+            }
+
+            90% {
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: translateY(-100px) scale(1.5) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Tipografi */
+        h1 {
+            font-size: 2.1em;
+            color: var(--text-accent);
+            margin-bottom: 8px;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        h2 {
+            font-size: 1.05em;
+            font-weight: 600;
+            color: #8c6a83;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        /* Wadah Gambar Sisipan */
+        .image-container {
+            margin: 20px auto;
+            max-width: 250px;
+            height: auto;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 3px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Box Pesan Dinamis */
+        .message-box {
+            min-height: 80px;
+            margin: 20px 0;
+            padding: 15px;
+            border: 2px dashed var(--border-light);
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.4s ease;
+        }
+
+        .message-box p {
+            font-size: 1.05em;
+            font-weight: 600;
+            color: #bd5980;
+            line-height: 1.4;
+        }
+
+        /* Daftar Alasan (Reasons) */
+        .reasons {
+            text-align: left;
+            margin: 25px 0;
+            padding: 25px 20px;
+            background: rgba(253, 237, 240, 0.7);
+            border-radius: 16px;
+            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .reasons p {
+            margin-bottom: 16px;
+            position: relative;
+            padding-left: 28px;
+            font-size: 1em;
+            line-height: 1.5;
+            color: #5c4a5c;
+        }
+
+        .reasons p:last-child {
+            margin-bottom: 0;
+        }
+
+        .reasons p::before {
+            content: "✨";
+            position: absolute;
+            left: 0;
+            top: 2px;
+            font-size: 1em;
+            color: var(--btn-bg);
+        }
+
+        /* Tombol & Interaksi */
+        .btn {
+            background: var(--btn-bg);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1.05em;
+            font-weight: 700;
+            font-family: 'Quicksand', sans-serif;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 6px 15px var(--btn-shadow);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            margin: 10px 0;
+            width: 100%;
+            max-width: 300px;
+            outline: none;
+        }
+
+        .btn:hover {
+            background: var(--btn-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px var(--btn-shadow), 0 0 10px rgba(242, 139, 171, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-accent);
+            border: 2px solid var(--btn-bg);
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            background: var(--btn-bg);
+            color: white;
+        }
+
+        /* Final State (Apresiasi) setelah menekan tombol utama */
+        .appreciation {
+            display: none;
+            opacity: 0;
+            padding: 20px 0;
+        }
+
+        .appreciation.show {
+            display: block;
+            animation: fadeInScale 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .appreciation h2 {
+            color: #bd5980;
+            font-size: 1.6em;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .appreciation p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #9c8091;
+            text-align: center;
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Wadah Animasi Background -->
+    <div class="floating-elements" id="floatingElements"></div>
+
+    <main class="container" id="mainContainer">
+        <!-- 1. Hero Section -->
+        <h1 id="titleText">Halo, Cantikku ✨</h1>
+
+        <!-- 2. Subjudul Perhatian -->
+        <h2 id="subtitleText">Semoga harinya berjalan lancar, ya.</h2>
+
+        <!-- WADAH GAMBAR: Masukkan link/path gambar kamu di atribut src di bawah ini -->
+        <div class="image-container" id="imageBox">
+            <!-- Ganti URL ini dengan URL gambarmu atau biarkan jika belum ada -->
+            <!-- Contoh: <img src="foto-kita.jpg" alt="Foto Cantikku"> -->
+            <img src="princess.jpeg" alt="Princess Cantikku">
+        </div>
+
+        <!-- 3. Tombol Interaktif Pesan -->
+        <button id="btnMessage" class="btn btn-secondary">Coba klik dulu deh 💌</button>
+
+        <!-- 4. Section Pesan Dinamis -->
+        <div class="message-box" style="opacity: 0.6;" id="messageContainer">
+            <p id="messageText">Ada pesan kecil buat kamu...</p>
+        </div>
+
+        <!-- 5. Section Alasan Manis (Konteks Sakit Gigi & Sibuk) -->
+        <div class="reasons" id="reasonsContainer">
+            <p>Aku tahu gigi kamu lagi sakit, tapi kamu tetap butuh makan buat jaga kondisi tubuh, ya.</p>
+            <p>Hari ini juga kegiatanmu banyak banget, pasti butuh energi ekstra buat nyelesain semuanya.</p>
+            <p>Makan pelan-pelan aja yang teksturnya lembut, yang penting nutrisinya tetap masuk.</p>
+            <p>Jaga kesehatan, ya. Aku mau kamu cepat sembuh. 😊</p>
+        </div>
+
+        <!-- 6. Tombol Utama -->
+        <button id="btnEat" class="btn">Oke, aku mau makan sekarang 🍲</button>
+
+        <!-- 7. Section Apresiasi (Muncul setelah tombol utama ditekan) -->
+        <div class="appreciation" id="appreciationSection">
+            <h2>Makasih ya udah mau makan! 🥰</h2>
+            <p>Good job, Cantik! Makan pelan-pelan aja biar giginya nggak sakit.</p>
+            <p>Semoga kegiatan kamu hari ini lancar semua dan sakit giginya cepat reda. Semangat, ya! ✨</p>
+        </div>
+    </main>
+
+    <!-- 8. Footer -->
+    <footer>
+        Take care of yourself today. 🤍
+    </footer>
+
+    <script>
+        // Data Pesan (Lebih peduli, tidak terlalu clingy)
+        const messagesList = [
+            "Gimana kegiatannya hari ini? Jangan dipaksain kalau capek ya.",
+            "Jangan lupa minum air yang cukup juga, apalagi hari ini kamu sibuk.",
+            "Kalau sakit giginya makin terasa, istirahat sebentar. Jangan diforsir.",
+            "Aku tau rasanya makan pas sakit gigi itu nggak enak, tapi paksain sedikit ya.",
+            "Fokus ke kesembuhan kamu dulu, pelan-pelan aja ngerjain yang lain."
+        ];
+
+        let messageIndex = 0;
+
+        // JS DOM Elements
+        const btnMessage = document.getElementById('btnMessage');
+        const messageContainer = document.getElementById('messageContainer');
+        const messageText = document.getElementById('messageText');
+        const btnEat = document.getElementById('btnEat');
+        const appreciationSection = document.getElementById('appreciationSection');
+        const reasonsContainer = document.getElementById('reasonsContainer');
+        const titleText = document.getElementById('titleText');
+        const subtitleText = document.getElementById('subtitleText');
+        const imageBox = document.getElementById('imageBox');
+
+        // Fungsi mengubah pesan 
+        btnMessage.addEventListener('click', () => {
+            messageContainer.style.opacity = 0;
+
+            setTimeout(() => {
+                messageText.textContent = messagesList[messageIndex];
+                messageIndex = (messageIndex + 1) % messagesList.length;
+                messageContainer.style.opacity = 1;
+            }, 300);
+        });
+
+        // Fungsi ketika tombol makan ditekan
+        btnEat.addEventListener('click', () => {
+            // Sembunyikan elemen awal 
+            btnMessage.style.display = 'none';
+            messageContainer.style.display = 'none';
+            reasonsContainer.style.display = 'none';
+            btnEat.style.display = 'none';
+            subtitleText.style.display = 'none';
+            titleText.style.display = 'none';
+            imageBox.style.display = 'none'; // Sembunyikan gambar agar fokus ke apresiasi
+
+            // Tampilkan pesan apresiasi 
+            appreciationSection.classList.add('show');
+
+            // Tambahkan hujan elemen ekstra
+            createElements(30);
+        });
+
+        // Fungsi membuat animasi di latar belakang
+        function createElements(amount = 15) {
+            const container = document.getElementById('floatingElements');
+
+            for (let i = 0; i < amount; i++) {
+                const element = document.createElement('div');
+                // Elemen lebih netral (bintang, kilauan) daripada sekadar hati
+                element.innerHTML = ['✨', '🌟', '🤍', '🌸', '💫'][Math.floor(Math.random() * 5)];
+                element.classList.add('element');
+
+                const size = Math.random() * 15 + 15;
+                const left = Math.random() * 100;
+                const duration = Math.random() * 6 + 6;
+                const delay = Math.random() * 5;
+
+                element.style.fontSize = `${size}px`;
+                element.style.left = `${left}vw`;
+                element.style.animationDuration = `${duration}s`;
+                element.style.animationDelay = `${delay}s`;
+
+                container.appendChild(element);
+
+                setTimeout(() => {
+                    element.remove();
+                    if (amount === 15) createElements(1);
+                }, (duration + delay) * 1000);
+            }
+        }
+
+        window.onload = () => {
+            createElements(15);
+        };
+    </script>
+</body>
+
+</html>
